@@ -8,10 +8,28 @@
 """
 import os, sys, time, json, requests
 
-FEISHU_APP_ID = 'cli_a9623c0d127adcc0'
-FEISHU_APP_SECRET = 'hsxhBrClnRT2wPXYCe72pctLxqWR5P43'
-APP_TOKEN = 'LwvCbU8PZapRtYs3Ab8ctw5anDg'
-TABLE_ID = 'tblAHQF9CiQ8xa5l'
+# Fix Windows GBK console encoding for emoji characters
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+# 确保项目根目录在 sys.path 中，以便导入 config 模块
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+try:
+    from config.settings import (
+        FEISHU_APP_ID, FEISHU_APP_SECRET,
+        APP_TOKEN_PUBLISH, TABLE_ID_PUBLISH,
+    )
+    APP_TOKEN = APP_TOKEN_PUBLISH
+    TABLE_ID = TABLE_ID_PUBLISH
+except ImportError:
+    FEISHU_APP_ID = os.environ.get('FEISHU_APP_ID', '')
+    FEISHU_APP_SECRET = os.environ.get('FEISHU_APP_SECRET', '')
+    APP_TOKEN = os.environ.get('FEISHU_APP_TOKEN', '')
+    TABLE_ID = os.environ.get('FEISHU_TABLE_ID', '')
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PUBLISH_SCRIPT = os.path.join(BASE_DIR, 'publish.py')
 MODIFY_SCRIPT = os.path.join(BASE_DIR, 'modify_video.py')

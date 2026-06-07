@@ -1,8 +1,14 @@
 """
 飞书 API 通用工具模块 — 封装 token 获取、字段管理、记录读写、消息推送。
 """
-import requests, time, json, os
+import sys, requests, time, json, os
 from datetime import datetime
+
+# Fix Windows GBK console encoding for emoji characters
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 
 # 导入配置（优先本地 config/settings.py，失败则回退环境变量）
 try:

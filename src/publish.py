@@ -7,18 +7,40 @@
 """
 
 import os, sys, time, datetime, json, requests
+
+# Fix Windows GBK console encoding for emoji characters
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+# 确保项目根目录在 sys.path 中，以便导入 config 模块
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from playwright.sync_api import sync_playwright
 
 # ==================== 配置 ====================
 
-FEISHU_APP_ID = 'cli_a9623c0d127adcc0'
-FEISHU_APP_SECRET = 'hsxhBrClnRT2wPXYCe72pctLxqWR5P43'
-APP_TOKEN = 'LwvCbU8PZapRtYs3Ab8ctw5anDg'
-TABLE_ID = 'tblAHQF9CiQ8xa5l'
+try:
+    from config.settings import (
+        FEISHU_APP_ID, FEISHU_APP_SECRET,
+        APP_TOKEN_PUBLISH, TABLE_ID_PUBLISH,
+        CHROME_EXE, CHROME_DATA, DOWNLOAD_DIR,
+    )
+    APP_TOKEN = APP_TOKEN_PUBLISH
+    TABLE_ID = TABLE_ID_PUBLISH
+except ImportError:
+    FEISHU_APP_ID = os.environ.get('FEISHU_APP_ID', '')
+    FEISHU_APP_SECRET = os.environ.get('FEISHU_APP_SECRET', '')
+    APP_TOKEN = os.environ.get('FEISHU_APP_TOKEN', '')
+    TABLE_ID = os.environ.get('FEISHU_TABLE_ID', '')
+    CHROME_EXE = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+    CHROME_DATA = os.path.expanduser("~/.playwright-system-chrome/weixin-video")
+    DOWNLOAD_DIR = os.path.expanduser("~/.feishu-publish-cache")
 
-CHROME_EXE = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-CHROME_DATA = os.path.expanduser("~/.playwright-system-chrome/weixin-video")
-DOWNLOAD_DIR = os.path.expanduser("~/.feishu-publish-cache")
+CHROME_DATA = os.path.expanduser(CHROME_DATA) if CHROME_DATA.startswith("~") else CHROME_DATA
+DOWNLOAD_DIR = os.path.expanduser(DOWNLOAD_DIR) if DOWNLOAD_DIR.startswith("~") else DOWNLOAD_DIR
+
 CREATE_URL = "https://channels.weixin.qq.com/platform/post/create"
 
 os.makedirs(DOWNLOAD_DIR, exist_ok=True)
