@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Config with secrets
+config/settings.py
+
+# Runtime data
+*.png
+*.jpg
+*.mp4
+*.webm
+*.log
+*.json
+
+# Playwright system chrome cache
+.playwright-system-chrome/
+.playwright-cli/
+
+# OS
+.DS_Store
+Thumbs.db
